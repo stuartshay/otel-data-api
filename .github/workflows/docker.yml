@@ -111,7 +111,9 @@ jobs:
       - name: Determine push condition
         id: push
         run: |
-          # shellcheck disable=SC2193
+          # The ${{ }} values are filled in before the shell runs, so shellcheck
+          # sees constant comparisons (SC2193, SC2333). They are not.
+          # shellcheck disable=SC2193,SC2333
           if [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == "refs/heads/master" ]]; then
             echo "should_push=true" >> "$GITHUB_OUTPUT"
           elif [[ "${{ github.event_name }}" == "push" && "${{ github.ref }}" == refs/tags/v* ]]; then

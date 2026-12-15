@@ -13,6 +13,7 @@ router = APIRouter(prefix="/api/v1/my-resource", tags=["My Resource"])
 
 # app/__init__.py
 from app.routers import my_router
+
 app.include_router(my_router.router)
 ```
 
